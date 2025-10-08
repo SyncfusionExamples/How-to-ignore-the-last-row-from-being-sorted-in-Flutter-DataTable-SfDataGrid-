@@ -1,47 +1,39 @@
-# How-to-ignore-the-last-row-from-being-sorted-in-Flutter-DataTable-SfDataGrid-
+# Flutter DataGrid Ignore Last Row Sorting
 
-The Syncfusion Flutter DataGrid supports column sorting based on custom logic. You can override the DataGridSource.performSorting method to handle sorting completely in your way. This method is called whenever the column sorting is performed.
 
-You can use the argument that passes the list of DataGridRow and remove the last row from the rows collection and pass it to the superclass. Add the last row, once the sorting is completed. So that you can ignore the last row when sorting.
+This repository contains a sample that demonstrates how to skip the last row being sorted in Syncfusion® DataGrid package.
 
-```xml
-class EmployeeDataGridSource extends DataGridSource {
-  EmployeeDataGridSource(
-      {required List<Employee> employeeData}) {
-    _dataGridRows = employeeData
-        .map<DataGridRow>((e) => DataGridRow(cells: [
-              DataGridCell<int>(columnName: 'id', value: e.id),
-              DataGridCell<String>(columnName: 'name', value: e.name),
-              DataGridCell<String>(
-                  columnName: 'designation', value: e.designation),
-              DataGridCell<int>(columnName: 'salary', value: e.salary),
-            ]))
-        .toList();
-  }
 
-  List<DataGridRow> _dataGridRows = [];
+## Syncfusion® controls:
 
-  @override
-  List<DataGridRow> get rows => _dataGridRows;
 
-  @override
-  void performSorting(List<DataGridRow> rows) {
-    final DataGridRow lastRow= rows.last;
-    rows.removeLast();
-    super.performSorting(rows);
-    rows.add(lastRow);
-  }
+This project used the following Syncfusion® widget(s):
+* [DataGrid](https://www.syncfusion.com/flutter-widgets/flutter-datagrid)
 
-  @override
-  DataGridRowAdapter buildRow(DataGridRow row) {
-    return DataGridRowAdapter(
-        cells: row.getCells().map<Widget>((e) {
-      return Container(
-        alignment: Alignment.center,
-        padding: const EdgeInsets.all(8.0),
-        child: Text(e.value?.toString() ?? ''),
-      );
-    }).toList());
-  }
-}
-```
+
+## Supported platforms
+
+
+Refer to the following link to know about the supported platform - [Platforms](https://help.syncfusion.com/flutter/system-requirements#supported-platforms)
+
+
+## Requirements to run the sample
+
+
+Refer to the following link to know about system requirements - [System Requirements](https://help.syncfusion.com/flutter/system-requirements)
+
+
+## How to run the sample
+
+
+1. Clone the sample and open it in preferred IDE.
+2. Run the application.
+
+
+*Note: If you download the sample using the "Download ZIP" option, right-click it, select Properties, and then select Unblock.*
+
+
+## License
+
+
+Syncfusion® has no liability for any damage or consequence that may arise by using or viewing the samples. The samples are for demonstrative purposes, and if you choose to use or access the samples, you agree to not hold Syncfusion® liable, in any form, for any damage that is related to use, for accessing, or viewing the samples. By accessing, viewing, or seeing the samples, you acknowledge and agree Syncfusion®’s samples will not allow you seek injunctive relief in any form for any claim related to the sample. If you do not agree to this, do not view, access, utilize, or otherwise do anything with Syncfusion®’s samples.
